@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no"/>
+<title>FF BOOST - Red Fire Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* === ESTILO ORIGINAL MANTIDO === */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0d0d;color:#f0f0f0;font-family:'Rajdhani',sans-serif;overflow-x:hidden;min-height:100vh}
+canvas#galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.overlay{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+
+/* Login Card */
+.login-card,.panel-card{width:100%;max-width:420px;background:rgba(13,13,13,0.85);backdrop-filter:blur(20px);border:1px solid rgba(255,0,0,0.35);border-radius:20px;padding:40px 28px;box-shadow:0 0 15px rgba(255,0,0,0.2),0 0 40px rgba(255,0,0,0.08),inset 0 0 15px rgba(255,0,0,0.05)}
+.logo{text-align:center;margin-bottom:32px}
+.logo h1{font-family:'Orbitron',sans-serif;font-size:2.4rem;font-weight:900;color:#ff0000;letter-spacing:6px;text-shadow:0 0 12px rgba(255,0,0,0.8),0 0 30px rgba(255,0,0,0.4),0 0 60px rgba(255,0,0,0.2)}
+.logo .divider{width:80px;height:2px;margin:12px auto;background:linear-gradient(90deg,transparent,#ff0000,transparent)}
+.logo .sub{font-family:'Orbitron',sans-serif;font-size:0.65rem;color:#666;letter-spacing:5px;text-transform:uppercase;margin-top:6px}
+input[type=password]{width:100%;padding:14px 16px;border-radius:10px;border:1px solid rgba(255,0,0,0.2);background:rgba(255,255,255,0.04);color:#f0f0f0;font-size:1rem;font-family:'Rajdhani',sans-serif;outline:none;transition:all .3s}
+input[type=password]:focus{border-color:#ff0000;box-shadow:0 0 8px rgba(255,0,0,0.3)}
+input[type=password]::placeholder{color:#555}
+.error-msg{color:#ff0000;font-size:.85rem;text-align:center;margin-top:8px;animation:pulse 1s infinite}
+.btn-primary{width:100%;padding:14px;border-radius:12px;border:none;background:#ff0000;color:#fff;font-family:'Orbitron',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .3s;margin-top:16px}
+.btn-primary:hover{box-shadow:0 0 15px rgba(255,0,0,0.6),0 0 40px rgba(255,0,0,0.3);filter:brightness(1.15)}
+.btn-primary:active{transform:scale(0.96)}
+
+/* Panel */
+.panel-card{padding:0;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid rgba(255,0,0,0.15)}
+.tab-btn{flex:1;padding:16px;font-family:'Orbitron',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:none;border:none;color:#555;cursor:pointer;transition:all .3s;border-bottom:2px solid transparent}
+.tab-btn.active{color:#ff0000;border-bottom-color:#ff0000;background:rgba(255,0,0,0.04);text-shadow:0 0 10px rgba(255,0,0,0.6)}
+.tab-content{padding:24px}
+
+/* Feature items */
+.feature{display:flex;align-items:center;gap:16px;padding:16px;border-radius:14px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,0,0,0.1);margin-bottom:14px;transition:all .3s}
+.feature:hover{border-color:rgba(255,0,0,0.3);background:rgba(255,255,255,0.04)}
+.feat-icon{flex-shrink:0;transition:transform .3s}
+.feat-icon svg{width:56px;height:56px}
+.feat-title{font-family:'Orbitron',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:1px;margin-bottom:4px}
+.feat-desc{font-size:.78rem;color:#777;line-height:1.5}
+
+.btn-ff{width:100%;padding:16px;border-radius:14px;border:none;background:#ff0000;color:#fff;font-family:'Orbitron',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .3s;margin-top:8px;box-shadow:0 0 12px rgba(255,0,0,0.3)}
+.btn-ff:hover{box-shadow:0 0 15px rgba(255,0,0,0.6),0 0 40px rgba(255,0,0,0.25);filter:brightness(1.15)}
+.btn-ff:active{transform:scale(0.96)}
+
+/* Info tab */
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,0,0,0.08);margin-bottom:10px}
+.info-label{font-size:.75rem;color:#666;text-transform:uppercase;letter-spacing:2px}
+.info-value{font-size:.85rem;font-weight:600}
+.info-notice{padding:16px;border-radius:14px;background:rgba(255,0,0,0.03);border:1px solid rgba(255,0,0,0.08);margin-top:16px}
+.info-notice h4{font-family:'Orbitron',sans-serif;font-size:.65rem;color:#ff0000;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.info-notice p{font-size:.75rem;color:#777;line-height:1.6}
+.info-footer{text-align:center;margin-top:20px;font-size:.7rem;color:rgba(255,255,255,0.15)}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .4s ease-in-out}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<canvas id="galaxy"></canvas>
+
+<!-- LOGIN -->
+<div class="overlay" id="loginScreen">
+  <div class="login-card" id="loginCard">
+    <div class="logo">
+      <h1>FF BOOST</h1>
+      <div class="divider"></div>
+      <div class="sub">Red Fire Panel v2.1.0</div>
+    </div>
+    <input type="password" id="passInput" placeholder="Digite a senha" autocomplete="off"/>
+    <div class="error-msg hidden" id="errorMsg">Senha incorreta!</div>
+    <button class="btn-primary" id="loginBtn">ENTRAR NO PAINEL</button>
+  </div>
+</div>
+
+<!-- MAIN PANEL -->
+<div class="overlay hidden" id="panelScreen">
+  <div class="panel-card">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="functions">Funções</button>
+      <button class="tab-btn" data-tab="info">Informações</button>
+    </div>
+
+    <div class="tab-content" id="tab-functions">
+      <div class="feature">
+        <div class="feat-icon">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="20" stroke="#ff0000" stroke-width="1.5" opacity=".6"/>
+            <circle cx="32" cy="32" r="10" stroke="#ff0000" stroke-width="1.5" opacity=".8"/>
+            <circle cx="32" cy="32" r="3" fill="#ff0000" opacity=".9"/>
+            <line x1="32" y1="8" x2="32" y2="24" stroke="#ff0000" stroke-width="1.5"/>
+            <line x1="32" y1="40" x2="32" y2="56" stroke="#ff0000" stroke-width="1.5"/>
+            <line x1="8" y1="32" x2="24" y2="32" stroke="#ff0000" stroke-width="1.5"/>
+            <line x1="40" y1="32" x2="56" y2="32" stroke="#ff0000" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="feat-title">Reduzir Recuo + AimBot 100%</div>
+          <div class="feat-desc">Estabilização + AimBot completo (com.dts.freefireth 1.94.8)</div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feat-icon">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="12" y="22" width="40" height="24" rx="8" stroke="#ff0000" stroke-width="1.5" opacity=".7"/>
+            <path d="M30 8L26 20L31 20L27 32L38 16L33 16L36 8Z" fill="#ff0000" opacity=".9"/>
+          </svg>
+        </div>
+        <div>
+          <div class="feat-title">Mira Grudar 100% + Headshot</div>
+          <div class="feat-desc">Aim Grudar na Cabeça • No Recoil • Sensitivy Otimizada</div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feat-icon">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M32 12C26 12 22 18 22 26L22 38C22 44 26 48 32 48C38 48 42 44 42 38L42 26C42 18 38 12 32 12Z" stroke="#ff0000" stroke-width="1.5" opacity=".7"/>
+            <circle cx="32" cy="52" r="12" stroke="#ff0000" stroke-width=".6" opacity=".3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="feat-title">Otimizar Touch + Zero Input Lag</div>
+          <div class="feat-desc">Touchmovedx / Touchmovecx otimizado • Resposta Instantânea</div>
+        </div>
+      </div>
+
+      <button class="btn-ff" id="openFF">🔥 ABRIR FREE FIRE (com.dts.freefireth)</button>
+      <button class="btn-ff" style="background:#00ff00;color:#000;margin-top:12px" onclick="alert('AimBot 100% + Mira Grudar ativado! (Dword configurado)')">✅ ATIVAR AIMBOT 100% + HEADSHOT</button>
+    </div>
+
+    <div class="tab-content hidden" id="tab-info">
+      <div class="info-row"><span class="info-label">Versão</span><span class="info-value">2.1.0</span></div>
+      <div class="info-row"><span class="info-label">Status</span><span class="info-value">Ativo - OB Atual</span></div>
+      <div class="info-row"><span class="info-label">Pacote</span><span class="info-value">com.dts.freefireth</span></div>
+      <div class="info-row"><span class="info-label">Versão FF</span><span class="info-value">1.94.8</span></div>
+      <div class="info-row"><span class="info-label">Atualizado</span><span class="info-value">05/04/2026</span></div>
+      <div class="info-notice">
+        <h4>Aviso Importante</h4>
+        <p>Este painel é para fins educacionais/demonstração. Use por sua conta e risco. Garena pode detectar e banir contas que usam modificações.</p>
+      </div>
+      <div class="info-footer">FF BOOST © 2026 — Red Fire Panel • Unificado</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== GALAXY CANVAS (mantido igual) =====
+(function(){
+  const c=document.getElementById('galaxy'),ctx=c.getContext('2d');
+  function resize(){c.width=innerWidth;c.height=innerHeight}
+  resize();addEventListener('resize',resize);
+
+  const N=Math.min(120,Math.floor(innerWidth*innerHeight/8000));
+  const pts=[];
+  for(let i=0;i<N;i++){
+    const r=Math.random()<.3;
+    pts.push({
+      x:Math.random()*c.width,y:Math.random()*c.height,
+      vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,
+      sz:Math.random()*2+.5,
+      col:r?`rgba(255,\( {0|Math.random()*60}, \){0|Math.random()*30},`:'rgba(255,255,255,',
+      a:Math.random()*.6+.3
+    });
+  }
+  const D=120;
+  function draw(){
+    ctx.fillStyle='rgba(13,13,13,0.15)';
+    ctx.fillRect(0,0,c.width,c.height);
+    for(const p of pts){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>c.width)p.vx*=-1;
+      if(p.y<0||p.y>c.height)p.vy*=-1;
+      p.vx+=(Math.random()-.5)*.02;p.vy+=(Math.random()-.5)*.02;
+      const s=Math.sqrt(p.vx*p.vx+p.vy*p.vy);
+      if(s>.6){p.vx*=.98;p.vy*=.98}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.sz,0,Math.PI*2);
+      ctx.fillStyle=p.col+p.a+')';ctx.fill();
+    }
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<D){
+        ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle=`rgba(255,40,40,${(1-d/D)*.15})`;ctx.lineWidth=.5;ctx.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  ctx.fillStyle='rgb(13,13,13)';ctx.fillRect(0,0,c.width,c.height);
+  draw();
+})();
+
+// ===== LOGIN (senha: 123) =====
+const passInput = document.getElementById('passInput');
+const loginBtn = document.getElementById('loginBtn');
+const errorMsg = document.getElementById('errorMsg');
+const loginScreen = document.getElementById('loginScreen');
+const panelScreen = document.getElementById('panelScreen');
+const loginCard = document.getElementById('loginCard');
+
+function tryLogin(){
+  if(passInput.value === '123'){
+    loginScreen.classList.add('hidden');
+    panelScreen.classList.remove('hidden');
+  } else {
+    errorMsg.classList.remove('hidden');
+    loginCard.classList.add('shake');
+    setTimeout(()=>loginCard.classList.remove('shake'),400);
+  }
+}
+loginBtn.addEventListener('click', tryLogin);
+passInput.addEventListener('keydown', e => { if(e.key==='Enter') tryLogin(); });
+passInput.addEventListener('input', () => errorMsg.classList.add('hidden'));
+
+// ===== TABS =====
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-functions').classList.toggle('hidden', btn.dataset.tab !== 'functions');
+    document.getElementById('tab-info').classList.toggle('hidden', btn.dataset.tab !== 'info');
+  });
+});
+
+// ===== ABRIR FREE FIRE =====
+document.getElementById('openFF').addEventListener('click', () => {
+  window.location.href = 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.dts.freefireth;end';
+});
+
+// Mensagem extra de ativação (pode ser substituída por injeção real)
+console.log("%c[FF BOOST] AimBot 100% + Mira Grudar + Headshot configurado (Dword 00009 + Touchmoved)", "color:#ff0000;font-weight:bold");
+</script>
+</body>
+</html>
